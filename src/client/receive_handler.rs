@@ -97,7 +97,7 @@ impl<'a> ReceiveHandler<'a> {
 		connection: &mut R,
 		buffer: &mut [u8; 255],
 	) -> Result<Apdu, Error> {
-		connection.read(&mut buffer[0..2]).await.whatever_context("Error receiving data")?;
+		connection.read_exact(&mut buffer[0..2]).await.whatever_context("Error receiving data")?;
 		if buffer[0] != TELEGRAN_HEADER {
 			whatever!("Invalid starter byte: {:02x}{:02x}", buffer[0], buffer[1]);
 		}
